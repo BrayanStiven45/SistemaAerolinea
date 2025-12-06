@@ -1,0 +1,37 @@
+{
+  "name": "backend_aerolinea",
+  "version": "1.0.0",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build step required'",
+    "start": "node src/app.js",
+    "start:dev": "node --watch src/app.js",
+    "dev": "nodemon --exec node src/app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "2.8.5",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "fs": "^0.0.1-security",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.4",
+    "nodemailer": "^7.0.6",
+    "path": "^0.12.7",
+    "sequelize": "^6.37.7",
+    "sharp": "^0.34.4",
+    "zod": "4.1.9"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "standard": "17.1.2"
+  },
+  "eslintConfig": {
+    "extends": "standard"
+  }
+}

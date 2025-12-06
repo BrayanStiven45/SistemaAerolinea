@@ -1,0 +1,185 @@
+### ====================================================================
+### SISTEMA DE MENSAJES - CLIENTE A ADMINISTRADOR
+### ====================================================================
+### IMPORTANTE: Debes estar autenticado (tener token en cookies)
+### Para clientes: ID rol = 3
+### Para admins: ID rol = 2
+### ====================================================================
+
+@baseUrl = http://localhost:3001/api/v1
+@mensajeId = 1
+@usuarioId = 1
+@estado = PENDIENTE
+
+### ====================================================================
+### RUTAS PARA CLIENTES (requieren autenticación)
+### ====================================================================
+
+### 1. Crear un nuevo mensaje (Cliente autenticado)
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "asunto": "Problema con mi reserva de vuelo",
+  "contenido": "Hola, tengo un inconveniente con mi reserva código ABC123. No puedo ver los asientos asignados y necesito ayuda urgente. ¿Podrían revisar mi caso? Gracias."
+}
+
+###
+
+### 2. Ver mis mensajes (Cliente autenticado)
+GET {{baseUrl}}/mensajes/mis-mensajes
+
+###
+
+### 3. Ver un mensaje específico por ID
+GET {{baseUrl}}/mensajes/{{mensajeId}}
+
+###
+
+### ====================================================================
+### RUTAS PARA ADMINISTRADORES (requieren rol admin)
+### ====================================================================
+
+### 4. Ver todos los mensajes (Admin)
+GET {{baseUrl}}/mensajes
+
+###
+
+### 5. Ver mensajes por estado (Admin)
+### Estados válidos: PENDIENTE, LEIDO, RESPONDIDO
+GET {{baseUrl}}/mensajes/estado/{{estado}}
+
+###
+
+### 6. Ver mensajes de un usuario específico (Admin)
+GET {{baseUrl}}/mensajes/usuario/{{usuarioId}}
+
+###
+
+### 7. Marcar mensaje como leído (Admin)
+PUT {{baseUrl}}/mensajes/{{mensajeId}}/marcar-leido
+
+###
+
+### 8. Responder a un mensaje (Admin)
+PUT {{baseUrl}}/mensajes/{{mensajeId}}/responder
+Content-Type: application/json
+
+{
+  "respuesta": "Hola, hemos revisado tu caso. El problema con tu reserva ha sido identificado. Los asientos ya están visibles en tu perfil. Si necesitas más ayuda, no dudes en contactarnos. Saludos del equipo de Aero Penguin."
+}
+
+###
+
+### 9. Eliminar un mensaje (Admin)
+DELETE {{baseUrl}}/mensajes/{{mensajeId}}
+
+###
+
+### 10. Ver estadísticas de mensajes (Admin)
+GET {{baseUrl}}/mensajes/estadisticas/resumen
+
+###
+
+### ====================================================================
+### EJEMPLOS DE CREACIÓN DE MENSAJES CON DIFERENTES TEMAS
+### ====================================================================
+
+### Ejemplo: Consulta sobre equipaje
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "asunto": "Consulta sobre límite de equipaje",
+  "contenido": "Buenos días, quisiera saber cuál es el límite de peso permitido para equipaje de mano en vuelos internacionales. ¿Hay restricciones específicas para artículos electrónicos?"
+}
+
+###
+
+### Ejemplo: Cambio de fecha de vuelo
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "asunto": "Solicitud de cambio de fecha de vuelo",
+  "contenido": "Necesito cambiar la fecha de mi vuelo del 15 de diciembre al 20 de diciembre. Mi código de reserva es XYZ789. ¿Es posible realizar este cambio y cuál sería el costo adicional?"
+}
+
+###
+
+### Ejemplo: Problema de pago
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "asunto": "Error en el proceso de pago",
+  "contenido": "Intenté realizar el pago de mi reserva pero la transacción fue rechazada. Sin embargo, me llegó un cargo a mi tarjeta. ¿Podrían verificar el estado de mi pago? Adjunto número de referencia: PAY-12345."
+}
+
+###
+
+### Ejemplo: Reembolso
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "asunto": "Solicitud de reembolso por cancelación",
+  "contenido": "Debido a una emergencia familiar, necesito cancelar mi vuelo programado para el 5 de enero. ¿Cuál es el proceso para solicitar un reembolso? Mi reserva es ABC456."
+}
+
+###
+
+### Ejemplo: Asistencia especial
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "asunto": "Solicitud de asistencia para movilidad reducida",
+  "contenido": "Viajo con mi madre de 80 años que necesita silla de ruedas. ¿Ofrecen servicio de asistencia en el aeropuerto? ¿Necesito solicitarlo con anticipación? Nuestro vuelo es el 28 de diciembre."
+}
+
+###
+
+### ====================================================================
+### EJEMPLOS DE RESPUESTAS DE ADMINISTRADOR
+### ====================================================================
+
+### Respuesta sobre equipaje
+PUT {{baseUrl}}/mensajes/2/responder
+Content-Type: application/json
+
+{
+  "respuesta": "Hola, gracias por tu consulta. Para vuelos internacionales, el límite de equipaje de mano es de 10kg. Los artículos electrónicos como laptops y tablets pueden llevarse adicionalmente. Te recomendamos revisar nuestra política completa en la sección de Equipaje de nuestro sitio web. ¡Buen viaje!"
+}
+
+###
+
+### Respuesta sobre cambio de fecha
+PUT {{baseUrl}}/mensajes/3/responder
+Content-Type: application/json
+
+{
+  "respuesta": "Hola, hemos revisado tu solicitud de cambio de fecha para la reserva XYZ789. Es posible realizar el cambio con un cargo de $50 USD. Para proceder, por favor comunícate con nuestro centro de atención al cliente al 1-800-AERO-PEN o realiza el cambio desde tu perfil en línea. Saludos."
+}
+
+###
+
+### Respuesta sobre problema de pago
+PUT {{baseUrl}}/mensajes/4/responder
+Content-Type: application/json
+
+{
+  "respuesta": "Lamentamos el inconveniente. Hemos verificado tu pago con referencia PAY-12345 y confirmamos que la transacción fue procesada correctamente. Tu reserva está confirmada y recibirás el correo de confirmación en las próximas 2 horas. Si el cargo aparece duplicado, se revertirá automáticamente en 3-5 días hábiles. Gracias por tu paciencia."
+}
+
+###
+
+### ====================================================================
+### FLUJO COMPLETO DE EJEMPLO
+### ====================================================================
+### 1. Cliente crea mensaje
+### 2. Admin ve todos los mensajes pendientes
+### 3. Admin marca mensaje como leído
+### 4. Admin responde al mensaje (cambia estado a RESPONDIDO)
+### 5. Cliente revisa sus mensajes y ve la respuesta
+### ====================================================================

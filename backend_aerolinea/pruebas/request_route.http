@@ -1,0 +1,37 @@
+
+### LOGIN ADMIN (Primero debes hacer login para obtener la cookie)
+POST http://localhost:3001/api/v1/users/login
+Content-Type: application/json
+
+{
+    "identifier": "vaquitaLoca",
+    "contrasena": "pac45"
+}
+
+### Crear ruta
+POST http://localhost:3001/api/v1/routes/create
+Content-Type: application/json
+
+{
+    "ciudad_origen": 1,
+    "ciudad_destino": 2,
+    "precio_primer_clase": 300000,
+    "precio_segunda_clase": 150000,
+    "es_nacional": 1
+}
+
+### Obtener todas las rutas
+GET http://localhost:3001/api/v1/routes/
+Content-Type: application/json
+
+### Actualizar una ruta
+PUT http://localhost:3001/api/v1/routes/1
+Content-Type: application/json
+
+{
+    "precio_primer_clase": 350000,
+    "precio_segunda_clase": 175000
+}
+
+### Eliminar una ruta
+DELETE http://localhost:3001/api/v1/routes/14
